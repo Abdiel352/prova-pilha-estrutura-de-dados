@@ -1,0 +1,19 @@
+# Executáveis
+*.exe
+*.out
+
+# Objetos e bibliotecas
+*.o
+*.obj
+*.a
+*.lib
+
+# Diretórios de build/IDE
+.vscode/
+.idea/
+build/
+bin/
+
+# Temporários do sistema
+Thumbs.db
+desktop.ini
