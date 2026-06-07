@@ -1,57 +1,78 @@
-# Calculadora de Expressões Aritméticas (Pilha Dinâmica)
+# Projeto: Avaliador de Expressões Aritméticas (Pilha)
 
-Este projeto é uma solução computacional em C que utiliza uma **Pilha** (baseada em vetor com limite fixo) para converter expressões matemáticas do formato **infixo** para **pós-fixo** e, em seguida, calcular o valor numérico da expressão utilizando variáveis definidas pelo usuário.
+Este projeto consiste em uma solução computacional desenvolvida em linguagem C para a conversão de expressões aritméticas do formato **Infixo** para **Pós-fixo** (Notação Polonesa Reversa) e sua posterior avaliação numérica (Solver). O sistema utiliza uma estrutura de dados de **Pilha** baseada em vetor dinâmico.
 
-## 🚀 Funcionalidades
+**Aluno:** Abdiel A. Gouveia Silva  
+**Disciplina:** Estrutura de Dados  
+**Data de Entrega:** 07/06/2026
 
-- **Refatoração de Pilha Multi-tipo:** Pilha capaz de armazenar tanto caracteres (operadores) quanto números reais (operandos/resultados) usando `union`.
-- **Parser Infixo para Pós-fixo:** Algoritmo baseado em *Shunting-Yard* para conversão de expressões.
-- **Validação de Entrada:** Restrição rigorosa para aceitar apenas variáveis alfabéticas (A-Z) e operadores, impedindo números diretos na expressão conforme os requisitos.
-- **Gerenciador de Variáveis:** Sistema inteligente que mapeia as 26 letras do alfabeto e gerencia seus valores.
-- **Interface Interativa:** Menu com limpeza de tela, confirmação de saída e validação robusta de entradas.
-- **Verificação de Pendências:** O sistema identifica variáveis não definidas antes do cálculo e solicita os valores automaticamente.
+---
 
-## 📁 Estrutura do Projeto
+## 🚀 Funcionalidades e Critérios Atendidos
 
-```text
-pilha/
-├── main.c                # Ponto de entrada e loop do menu
-├── arquivos c/
-│   ├── pilha.c           # Implementação da estrutura de dados Pilha
-│   ├── parser.c          # Lógica de conversão e cálculo (Solver)
-│   └── menu.c            # Funções de interface e gerenciamento de variáveis
-└── arquivos h/
-    ├── pilha.h           # Definições da Pilha e itemp (union)
-    ├── parser.h          # Protótipos das funções matemáticas
-    └── menu.h            # Estruturas do gerenciador de variáveis
-```
+### 1. Conversão Infixa para Pós-fixa (Parser)
+O programa recebe uma expressão matemática com variáveis alfabéticas (A-Z) e a converte utilizando o algoritmo de Shunting-yard, respeitando a prioridade dos operadores e o uso de parênteses.
 
-## 🛠️ Como Compilar e Executar
+### 2. Avaliação de Expressão (Solver)
+Após a conversão, o usuário pode definir valores numéricos (`float`) para as variáveis. O programa utiliza uma pilha de números reais para calcular o resultado final da expressão pós-fixa.
 
-Para compilar o projeto em ambiente Windows/Linux com GCC:
+### 3. Sistema de Menu Interativo
+O `main.c` foi refatorado para ser minimalista, delegando o controle ao `menu.c`. O menu principal exibe a expressão atual em memória e fornece instruções claras de uso.
+
+### 4. Tratamento de Erros e Validação
+Um dos pontos fortes deste projeto é a robustez. O sistema valida:
+- Parênteses não balanceados ou invertidos.
+- Falta de operadores entre operandos (ex: `AB` -> `A*B`).
+- Falta de operandos para operadores binários (ex: `A+*B` ou `A+`).
+- Uso de caracteres inválidos ou números diretos (o requisito pede variáveis).
+
+### 5. Inovação: Operadores Avançados e Auto-Sugestão
+Como diferencial tecnológico, foram implementadas as seguintes melhorias:
+- **Novos Operadores:** Suporte para Potenciação (`^`) e Radiciação (`#`).
+- **Sistema de Auto-Sugestão:** Caso o usuário digite uma expressão com erros comuns, o sistema analisa a intenção e propõe uma correção (ex: fecha parênteses esquecidos ou insere multiplicações implícitas), permitindo que o usuário aceite a sugestão com um clique.
+
+---
+
+## 🛠 Estrutura do Projeto
+
+O código está organizado seguindo padrões de código limpo e modularização:
+
+- **/ (Raiz):** `main.c` (Ponto de entrada).
+- **/arquivos h/:** Cabeçalhos (`.h`) com prototipação e definições de estruturas.
+- **/arquivos c/:** Implementações (`.c`) das lógicas de pilha, parser e menu.
+
+---
+
+## 💻 Como Compilar e Executar
+
+Para compilar o projeto, utilize o `gcc` garantindo o link com a biblioteca matemática (`-lm`):
 
 ```bash
-gcc main.c "arquivos c/pilha.c" "arquivos c/parser.c" "arquivos c/menu.c" -o calculadora -I"./arquivos h"
+gcc -o pilha main.c "arquivos c/pilha.c" "arquivos c/parser.c" "arquivos c/menu.c" -lm
 ```
 
 Para executar:
 ```bash
-./calculadora
+./pilha
 ```
 
-## 📝 Regras de Uso
+---
 
-1. **Entrar com Expressão:** Utilize apenas letras (A-Z), operadores (`+`, `-`, `*`, `/`) e parênteses. 
-   * Exemplo válido: `(A+B)*(C/D)`
-   * Exemplo inválido: `10 + 5`
-2. **Definir Variáveis:** Você pode definir os valores previamente (opção 2) ou o sistema perguntará automaticamente na hora do cálculo (opção 3) se detectar variáveis faltando.
-3. **Pausas:** O sistema limpa a tela após as interações para manter a organização; pressione Enter quando solicitado para prosseguir.
-4. **Saída Forçada:** O menu aceita o código `-1A` para encerramento imediato.
+## 📝 Operadores Suportados
 
-## 🎓 Requisitos do Projeto Atendidos
+| Símbolo | Operação | Exemplo |
+| :---: | :--- | :--- |
+| `+` | Adição | `A + B` |
+| `-` | Subtração | `A - B` |
+| `*` | Multiplicação | `A * B` |
+| `/` | Divisão | `A / B` |
+| `^` | Potenciação | `A ^ B` (A elevado a B) |
+| `#` | Radiciação | `A # B` (Raiz B-ésima de A) |
 
-- [x] Pilha construída sobre vetor.
-- [x] Conversão Infixa -> Pós-fixa.
-- [x] Tratamento de parênteses.
-- [x] Avaliação da expressão pós-fixa.
-- [x] Recebimento de valores numéricos para variáveis alfabéticas.
+---
+
+## ✅ Resumo dos Critérios Técnicos
+- **Pilha:** Implementada sobre vetor conforme solicitado.
+- **Modularização:** Arquivos espelhos `.c` e `.h` devidamente prototipados.
+- **Tipos de Dados:** Processamento total em `float` (ponto flutuante).
+- **Interface:** Limpeza de tela, menus claros e informativos.

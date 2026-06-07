@@ -1,3 +1,11 @@
+/******************************************************************************
+ * IFMT - Instituto Federal de Educacao, Ciencia e Tecnologia de Mato Grosso
+ * Disciplina: Estrutura de Dados
+ * Descricao: Implementacao das operacoes da pilha baseada em vetor dinamico.
+ * Aluno: Abdiel A. Gouveia Silva
+ * Data de Entrega: 07/06/2026
+ ******************************************************************************/
+
 #include "../arquivos h/pilha.h"
 #include <stdlib.h>
 #include <stdio.h>

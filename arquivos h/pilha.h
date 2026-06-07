@@ -1,3 +1,11 @@
+/******************************************************************************
+ * IFMT - Instituto Federal de Educacao, Ciencia e Tecnologia de Mato Grosso
+ * Disciplina: Estrutura de Dados
+ * Descricao: Definicao da estrutura da Pilha e prototipagem de suas funcoes.
+ * Aluno: Abdiel A. Gouveia Silva
+ * Data de Entrega: 07/06/2026
+ ******************************************************************************/
+
 #ifndef PILHA_H
 #define PILHA_H
 
@@ -27,7 +35,6 @@ itemp topo(Pilha p);
 bool vazia(Pilha p);
 bool cheia(Pilha p);
 
-// Funções utilitárias para facilitar o uso
 itemp item_char(char c);
 itemp item_float(float f);
 
